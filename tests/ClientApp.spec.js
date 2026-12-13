@@ -13,6 +13,13 @@ test('Browser context playwright test', async ({ page }) => {
   const titles= await page.locator(".card-body b").allTextContents();
   console.log(titles);
 
+  await page.locator('#userEmail').fill(email);
+  await page.locator('#userPassword').fill('Iamking@000');
+  await page.locator("[value='Login']").click();
+  await page.waitForLoadState('networkidle');
+  await page.locator('.card-body b').first().waitFor({ timeout: 60000 });
+
+  
   const count= await product.count();
   for(let i=0 ; i<count ; i++){
      if(await product.nth(i).locator("b").textContent()=== productName){
