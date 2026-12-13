@@ -9,7 +9,7 @@ await page.goto("https://rahulshettyacademy.com/AutomationPractice/");
 await expect(page.locator("#displayed-text")).toBeVisible();
 await page.locator("#hide-textbox").click();
 await expect(page.locator("#displayed-text")).toBeHidden();
-await page.pause();
+//await page.pause();
 
 await page.on('dialog', dialog => dialog.accept());
 await page.locator("#confirmbtn").click();
@@ -36,7 +36,7 @@ await expect(page.locator("#displayed-text")).toBeHidden();
 
 });
 
-test.only('visual test', async({page})=>{
+test.skip('visual test', async({page})=>{
 
 await page.goto("https://google.com");
 expect(await page.screenshot()).toMatchSnapshot('landing.png');
